@@ -5,9 +5,10 @@ export default function Home() {
   
   
   
-  
   return(
-    null
+    <p className="text-[2rem]">
+      مرحبا بالعالم
+    </p>
   );
 
 

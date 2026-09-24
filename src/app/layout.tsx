@@ -21,10 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={``}
-      >
+    <html lang="ar">
+      <body className="center">
         {children}
       </body>
     </html>
