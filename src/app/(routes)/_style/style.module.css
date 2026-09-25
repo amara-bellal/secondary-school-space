@@ -1,0 +1,26 @@
+
+
+:root{
+    --bg-color-nav : linear-gradient(to right , #030 , #060 , #070) ;
+    --black-gradient : #000 , #0004 , #0000 ;
+}
+
+.navBar{
+
+    background:  var(--bg-color-nav)  ;
+
+}
+
+
+.homeImage{
+    background-image: url("/images/backgrounds/school.png") , linear-gradient(to bottom , var(--black-gradient)) ,
+                    linear-gradient(to top , var(--black-gradient) );
+    background-blend-mode: overlay;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.welcome{
+    text-shadow: 10px; 
+}

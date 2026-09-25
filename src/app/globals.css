@@ -3,19 +3,58 @@
 
 
 @font-face {
-  font-family: "rubic";
-  src: url("/fonts/Rubic/Rubik-VariableFont_wght.ttf");
+  font-family: "rubik";
+  src: url("/fonts/Rubik/Rubik-VariableFont_wght.ttf");
 }
 
 *{
-  margin: 0;
-  padding: 0;
   box-sizing: border-box ;
+  user-select: none;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+p{
+  user-select: text;
+}
+
+p::selection{
+  background-color:  #0f06;
 }
 
 :root{
-  font-size: 20px ;
-  font-family: "rubic" , sans-serif ;
+  font-size: 16px ;
+  font-family: "rubik"  ;
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+}
+
+@media (max-width : 1200px){
+  :root{
+    font-size: 14px;
+  }
+}
+
+
+@media (max-width : 700px){
+  :root{
+    font-size: 10px;
+  }
+}
+
+
+@media (max-width : 450px){
+  :root{
+    font-size: 8px;
+  }
+}
+
+
+
+p,h1,h2,h3,h4{
+  direction: rtl;
 }
 
 
@@ -23,9 +62,37 @@ body{
   @apply bg-gray-100 w-screen min-h-screen;
 }
 
+
+
+
+
 .center{
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: center; 
 }
 
+
+button:hover , a:hover , Link:hover{
+  cursor: pointer;
+}
+
+button:disabled , a:disabled , Link:disabled{
+  cursor: not-allowed;
+}
+
+
+
+::-webkit-scrollbar{
+  width: 10px;
+  height: 10px;
+  background: #bbb;
+}
+
+
+
+
+::-webkit-scrollbar-thumb{
+  background: #060;
+}
+  
