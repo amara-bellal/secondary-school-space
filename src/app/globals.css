@@ -22,6 +22,7 @@ p{
 
 p::selection{
   background-color:  #0f06;
+  color:white ;
 }
 
 :root{
@@ -56,6 +57,8 @@ p::selection{
 p,h1,h2,h3,h4{
   direction: rtl;
 }
+
+
 
 
 body{
@@ -96,3 +99,4 @@ button:disabled , a:disabled , Link:disabled{
   background: #060;
 }
   
+

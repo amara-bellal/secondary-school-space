@@ -4,7 +4,8 @@ import { MiddlewareConfig, NextRequest, NextResponse } from "next/server";
 
 
 export default function middleware(req:NextRequest){
-    console.log("middleware in " , req.nextUrl.pathname )
+    const url = req.nextUrl.pathname ;
+    console.log("middleware in " , url )
     return NextResponse.next() ;
 }
 

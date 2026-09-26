@@ -1,10 +1,12 @@
 
 "use client"
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import Form from "next/form"
 import Link from "next/link";
-import { ErrorMessge } from "../../_componets/error_message";
+import { ErrorMessge } from "../../_components/error_message";
+import { PasswordInput } from "../../_components/password_input";
+import { InputField } from "../../_components/input_field";
 
 type LoginError = {
     email? : boolean ,
@@ -19,7 +21,6 @@ export const LoginForm = () => {
         res({})
     }, 2000)) , {})
     
-    const [showPassword , setShow] = useState<boolean>(false) ;
 
 
     return(
@@ -37,7 +38,8 @@ export const LoginForm = () => {
                     }
 
                     <label htmlFor="email" className="mt-1">البريد الالكتروني</label>
-                    <input id="email" name="email"  type="email"  className="p-2 w-full bg-green-100 rounded-sm border-2 border-green-500 focus:border-2 focus:outline-none focus:border-green-700"/>
+
+                    <InputField name="email" type="email" />
 
                     {
                         state.email && <ErrorMessge message={"رجاء أدخل بريدا الكترونيا صالحا"} />
@@ -45,12 +47,7 @@ export const LoginForm = () => {
                     
                     <label htmlFor="password" className="mt-1">كلمة المرور</label>
                     
-                    <div className="w-full relative">
-                        <input id="password" name="password"   type={ showPassword ? "text" : "password"} className="p-2 w-full bg-green-100 rounded-sm border-2 border-green-500 focus:border-2 focus:outline-none focus:border-green-700"/>
-                        <button type="button" onClick={() => setShow(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 text-[1rem]">
-                            {showPassword ? "إخفاء" : "إظهار"}
-                        </button>
-                    </div>
+                    <PasswordInput />
 
                     {
                         state.password && <ErrorMessge message={"رجاء أدخل كلمة المرور"} />

@@ -12,7 +12,7 @@ export default function Home() {
   return(
     <div className="w-full flex flex-col items-center ">
 
-      <div className={`w-full h-[40vw] flex flex-col p-12 gap-1 items-center ${style.homeImage}`} >
+      <div className={`w-full min-h-[50vw] flex flex-col p-12 gap-2 items-center ${style.homeImage}`} >
 
           <img
             src={"/images/logo/home_logo.png"}
@@ -23,6 +23,8 @@ export default function Home() {
           <p className={`block backdrop-blur-xs rounded-lg  p-2    relative text-white text-shadow-black top-[10%] text-shadow-2xs  text-[2.5rem] ${style.welcome}`}>
            مرحبا بك في فضاء الثانوية
           </p>
+
+          
 
       </div>
 
