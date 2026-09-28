@@ -1,18 +1,19 @@
 
 "use client"
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Form from "next/form"
 import Link from "next/link";
 import { ErrorMessge } from "../../_components/error_message";
 import { PasswordInput } from "../../_components/password_input";
 import { InputField } from "../../_components/input_field";
+import { DropDawnSelector } from "../../_components/drop_down_selector";
+import { getListDays, months } from "@/lib/types/months";
 
 type RegisterError = {
     email? : boolean ,
     password? : string ,
     confirPassword? : boolean
-    borthDate? : boolean ,
     firstNameLatin? : boolean ,
     familyNameLatin? : boolean ,
     firstNameArabic? : boolean ,
@@ -21,13 +22,46 @@ type RegisterError = {
 }
 
 
+type BornDate = {
+    day : number ,
+    month : months ,
+    year : number
+}
+
+const date = new Date() ;
+
+const years = ():number[] => {
+    const lastYear = date.getFullYear() ;
+    const years = [] ;
+    for(let offset = 0 ; offset < 40 ; offset ++){
+        years.push(lastYear - offset) ;
+    }
+
+    return years
+}
+
+
+function action(state:RegisterError , form:FormData):RegisterError{
+    return {
+        confirPassword : true ,
+        password : "جرب كلمة معقدة" ,
+        familyNameArabic : true
+    };
+}
+
+
+
 export const RegisterForm = () => {
 
     const [state , actionForm , isPending] = useActionState<RegisterError>((s) => new Promise((res) => setTimeout(() => {
-        res({})
+        res({
+        confirPassword : true ,
+        password : "جرب كلمة معقدة" ,
+        familyNameArabic : true
+    })
     }, 2000)) , {})
     
-
+    const [bornDate , setBornDate] = useState<BornDate>({day : date.getDate() , month : Object.values(months)[date.getMonth()] , year : date.getFullYear() })
 
     return(
         <div className="center min-h-screen p-5">
@@ -99,13 +133,13 @@ export const RegisterForm = () => {
 
                         <div className="flex flex-col gap-1 col-start-1 md:col-span-2">
                             <label htmlFor="borth-date" >تاريخ الميلاد</label>
+                            <div className="grid grid-cols-3 gap-x-2">
+                                <DropDawnSelector value={bornDate.day} setValue={(v) => {setBornDate({...bornDate , day : v})}} list={getListDays(bornDate.month , bornDate.year)}  />
+                                <DropDawnSelector value={bornDate.month} setValue={(v) => {setBornDate({...bornDate , month : v})}} list={Object.values(months)}  />
+                                <DropDawnSelector value={bornDate.year} setValue={(v) => {setBornDate({...bornDate , year : v})}} list={years()}  />
+                            </div>
 
-                            <InputField type="date" name="borth-date" />
-
-                            {
-                                state.borthDate && <ErrorMessge message={"رجاء أدخل تاريخ ميلادك"} />
-                            }
-
+                           
                         </div>
 
                         <div className="col-start-1 md:col-span-2"></div>

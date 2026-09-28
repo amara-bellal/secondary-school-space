@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { InputField } from "./input_field";
+import { IoEye, IoEyeOff } from "react-icons/io5";
 
 export const PasswordInput = ({name = "password"} : {name? : string}) => {
     
@@ -12,7 +13,8 @@ export const PasswordInput = ({name = "password"} : {name? : string}) => {
         <div className="w-full relative">
             <InputField name={name}   type={ showPassword ? "text" : "password"} />
             <button type="button" onClick={() => setShow(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 text-[1rem]">
-                {showPassword ? "إخفاء" : "إظهار"}
+                {showPassword ? <IoEyeOff className="text-[1.5rem] text-green-800"/> : <IoEye className="text-[1.5rem] text-green-800"/>}
+                
             </button>
         </div>
     )
