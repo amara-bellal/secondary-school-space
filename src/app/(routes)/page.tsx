@@ -1,12 +1,17 @@
 import Image from "next/image";
 import style from "./_style/style.module.css"
+import { getPayloadData } from "@/lib/functions/jwt_token";
+import { countNumberUsersWithRole } from "@/db/user_account/user";
+import { UserRole } from "@/lib/types/user";
 
 
-export default function Home() {
+
+
+
+export default async function Home() {
   
 
-  const numStudents = 102 ;
-  const numTeachers = 15 ;
+  const [payload , numStudents , numTeachers] = await Promise.all([ getPayloadData() , countNumberUsersWithRole(UserRole.STUDENT) , countNumberUsersWithRole(UserRole.TEACHER)] )
   
   
   return(
@@ -21,7 +26,7 @@ export default function Home() {
           />
 
           <p className={`block backdrop-blur-xs rounded-lg  p-2    relative text-white text-shadow-black top-[10%] text-shadow-2xs  text-[2.5rem] ${style.welcome}`}>
-           مرحبا بك في فضاء الثانوية
+           مرحبا بك {payload?.firstNameArabic} في فضاء الثانوية
           </p>
 
           

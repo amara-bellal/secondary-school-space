@@ -1,9 +1,9 @@
 
 
 
-export const ErrorMessge = ({message} : {message : string}) => {
+export const ErrorMessage = ({message} : {message : string}) => {
     return(
-        <p className="text-red-600 text-[1rem] ">
+        <p className="text-red-700 text-[1rem] ">
             {message}
         </p>
     );

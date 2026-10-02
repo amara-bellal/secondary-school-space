@@ -6,7 +6,7 @@ import { BsArrowDown } from "react-icons/bs";
 import { IoIosArrowDown } from "react-icons/io";
 
 
-export const DropDawnSelector = (
+export const DropDownSelector = (
     {
         value ,
         list ,
@@ -19,7 +19,7 @@ export const DropDawnSelector = (
 ) => {
 
     const [hide , setHide] = useState<boolean>(true) ;
-    console.log(hide)
+
     return(
         <div onClick={() => setHide(!hide)} className={`relative p-2 w-full text-center bg-green-100 rounded-sm border-2 border-green-500 focus:border-2 focus:outline-none focus:border-green-700`} >
             {value}

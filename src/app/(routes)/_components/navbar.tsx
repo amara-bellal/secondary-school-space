@@ -2,6 +2,7 @@ import style from "../_style/style.module.css"
 import Link from "next/link";
 import { LoginButton } from "./login_button";
 import { LogoutButton } from "./logout_button";
+import { getPayloadData } from "@/lib/functions/jwt_token";
 
 
 
@@ -14,6 +15,8 @@ type NavLink = {
 
 export const NavBar = ({ isSignin  , otherLinks = []} : { isSignin: boolean , otherLinks? :NavLink[]}) => {
     
+    
+
     const links:NavLink[] = [
         {name : "الصفحة الرئيسية"  , path : "/"} ,
         {name : "أحداث" , path:"/"} ,

@@ -4,11 +4,12 @@
 import { useActionState } from "react";
 import Form from "next/form"
 import Link from "next/link";
-import { ErrorMessge } from "../../_components/error_message";
+import { ErrorMessage } from "../../_components/error_message";
 import { PasswordInput } from "../../_components/password_input";
 import { InputField } from "../../_components/input_field";
+import { login } from "../_server_action/login";
 
-type LoginError = {
+export type LoginError = {
     email? : boolean ,
     password? : boolean ,
     notFound? : boolean ,
@@ -17,9 +18,7 @@ type LoginError = {
 
 export const LoginForm = () => {
 
-    const [state , actionForm , isPending] = useActionState<LoginError>((s) => new Promise((res) => setTimeout(() => {
-        res({})
-    }, 2000)) , {})
+    const [state , actionForm , isPending] = useActionState( login , {})
     
 
 
@@ -34,7 +33,7 @@ export const LoginForm = () => {
                 <Form action={actionForm} className="max-w-full flex flex-col items-end gap-2 w-full p-3  ">
 
                     {
-                        state.notFound && <ErrorMessge message={"البريد الاكتروني أو كلمة المرور خاطئة"} />
+                        state.notFound && <ErrorMessage message={"البريد الاكتروني أو كلمة المرور خاطئة"} />
                     }
 
                     <label htmlFor="email" className="mt-1">البريد الالكتروني</label>
@@ -42,7 +41,7 @@ export const LoginForm = () => {
                     <InputField name="email" type="email" />
 
                     {
-                        state.email && <ErrorMessge message={"رجاء أدخل بريدا الكترونيا صالحا"} />
+                        state.email && <ErrorMessage message={"رجاء أدخل بريدا الكترونيا صالحا"} />
                     }
                     
                     <label htmlFor="password" className="mt-1">كلمة المرور</label>
@@ -50,11 +49,11 @@ export const LoginForm = () => {
                     <PasswordInput />
 
                     {
-                        state.password && <ErrorMessge message={"رجاء أدخل كلمة المرور"} />
+                        state.password && <ErrorMessage message={"رجاء أدخل كلمة المرور"} />
                     }
 
-                    <button type="submit" disabled={isPending} className="px-6 py-3 disabled:opacity-80 bg-radial from-green-700 hover:not-disabled:from-green-600 to-green-900 text-white rounded-md self-center mt-8">
-                        تسجيل الدخول
+                    <button type="submit" disabled={isPending} className="[direction:rtl] px-6 py-3 disabled:opacity-80 bg-radial from-green-700 hover:not-disabled:from-green-600 to-green-900 text-white rounded-md self-center mt-8">
+                         {isPending ? "انتظر ..." : "تسجيل الدخول"} 
                     </button>
 
                 </Form>

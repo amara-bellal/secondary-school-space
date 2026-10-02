@@ -1,12 +1,23 @@
-import { MiddlewareConfig, NextRequest, NextResponse } from "next/server";
+
+import { NextRequest, NextResponse } from "next/server";
+import { getPayloadData } from "./lib/functions/jwt_token";
 
 
 
 
-export default function middleware(req:NextRequest){
-    const url = req.nextUrl.pathname ;
-    console.log("middleware in " , url )
-    return NextResponse.next() ;
+export default async function middleware(req:NextRequest){
+
+    const path = req.nextUrl.pathname ;
+
+    const payload = await getPayloadData() ;
+
+    
+    if(path.startsWith("/login") || path.startsWith("/register")){
+        if(payload) return NextResponse.redirect(new URL( "/" , req.url)) 
+    }
+    else if(!payload) return NextResponse.redirect(new URL( "/login" , req.url))
+        
+    
 }
 
 

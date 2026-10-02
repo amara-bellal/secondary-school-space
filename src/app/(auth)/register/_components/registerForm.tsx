@@ -1,24 +1,38 @@
 
 "use client"
 
-import { useActionState, useState } from "react";
+import {  useActionState, useState } from "react";
 import Form from "next/form"
 import Link from "next/link";
-import { ErrorMessge } from "../../_components/error_message";
+import { ErrorMessage } from "../../_components/error_message";
 import { PasswordInput } from "../../_components/password_input";
 import { InputField } from "../../_components/input_field";
-import { DropDawnSelector } from "../../_components/drop_down_selector";
+import { DropDownSelector } from "../../_components/drop_down_selector";
 import { getListDays, months } from "@/lib/types/months";
+import { createAccount } from "../_server_action/register";
+import { ListRolesSelector } from "./list_roles_selcetor";
+import { UserRole } from "@/lib/types/user";
 
-type RegisterError = {
-    email? : boolean ,
+export type RegisterError = {
+    email? : string ,
     password? : string ,
-    confirPassword? : boolean
+    confirmPassword? : boolean
     firstNameLatin? : boolean ,
     familyNameLatin? : boolean ,
     firstNameArabic? : boolean ,
     familyNameArabic? : boolean ,
     phoneNumber? : boolean 
+}
+
+type UserDataForm = {
+    email:string ,           
+    password   :string ,
+    confirmPassword : string  ,  
+    firstNameLatin :string , 
+    familyNameLatin :string ,
+    firstNameArabic :string ,
+    familyNameArabic :string ,
+    phoneNumber :string ,    
 }
 
 
@@ -32,36 +46,35 @@ const date = new Date() ;
 
 const years = ():number[] => {
     const lastYear = date.getFullYear() ;
-    const years = [] ;
+    const _years = [] ;
     for(let offset = 0 ; offset < 40 ; offset ++){
-        years.push(lastYear - offset) ;
+        _years.push(lastYear - offset) ;
     }
 
-    return years
+    return _years
 }
 
 
-function action(state:RegisterError , form:FormData):RegisterError{
-    return {
-        confirPassword : true ,
-        password : "جرب كلمة معقدة" ,
-        familyNameArabic : true
-    };
-}
-
+const initState:RegisterError = {} ; 
 
 
 export const RegisterForm = () => {
 
-    const [state , actionForm , isPending] = useActionState<RegisterError>((s) => new Promise((res) => setTimeout(() => {
-        res({
-        confirPassword : true ,
-        password : "جرب كلمة معقدة" ,
-        familyNameArabic : true
-    })
-    }, 2000)) , {})
+    const [state , actionForm , isPending] = useActionState( createAccount , initState)
     
+    const [user , setUser] = useState<UserDataForm>({
+        email:"" ,           
+        password   :"" ,
+        confirmPassword : ""  ,   
+        firstNameLatin :"" , 
+        familyNameLatin :"" ,
+        firstNameArabic :"" ,
+        familyNameArabic :"" ,
+        phoneNumber :"" ,
+    });
+
     const [bornDate , setBornDate] = useState<BornDate>({day : date.getDate() , month : Object.values(months)[date.getMonth()] , year : date.getFullYear() })
+    const [role , setRole] = useState<UserRole>(UserRole.STUDENT) ;
 
     return(
         <div className="center min-h-screen p-5">
@@ -71,19 +84,30 @@ export const RegisterForm = () => {
                     إنشاء حساب
                 </div>
 
-                <Form action={actionForm} className="max-w-full flex flex-col items-end gap-2 w-full p-3  ">
+                <Form action={(data:FormData) => {
+                    data.set("borth-date" , `${bornDate.day} ${bornDate.month} ${bornDate.year}`);
+                    data.set("role" , role);
+                    return actionForm(data);
+                }} className="max-w-full flex flex-col items-end gap-2 w-full p-3  "  >
 
                    
                    <div className="grid grid-cols-1 md:grid-cols-2 [direction:rtl]  w-full items-start gap-x-1 gap-y-2 ">
                         
+                        <div className="grid grid-cols-2 h-20 col-start-1 -col-end-1 w-full gap-2 ">
+                            
+                            <ListRolesSelector roles={[UserRole.STUDENT , UserRole.TEACHER]} selectedRole={role} setRole={setRole} />
+                        </div>
+
+                        <div className="col-start-1 -col-end-1 h-6" />
+
                         <div className="flex flex-col gap-1 ">
                             
                             <label htmlFor="firstNameLatin" >الاسم (بالأحرف اللاتينية)</label>
                             
-                            <InputField name="firstNameLatin" />
+                            <InputField name="firstNameLatin" value={user.firstNameLatin} setValue={(value) => setUser((curUser) => {return({...curUser , firstNameLatin :value})})} />
 
                             {
-                                state.firstNameLatin && <ErrorMessge message={"رجاء أدخل اسمك بالأحرف اللاتينية"} />
+                                state.firstNameLatin && <ErrorMessage message={"رجاء أدخل اسمك بالأحرف اللاتينية"} />
                             }
                         </div>
 
@@ -91,10 +115,10 @@ export const RegisterForm = () => {
                             
                             <label htmlFor="familyNameLatin" >اللقب (بالأحرف اللاتينية)</label>
                             
-                            <InputField name="familyNameLatin" />
+                            <InputField name="familyNameLatin" value={user.familyNameLatin} setValue={(value) => setUser((curUser) => {return({...curUser , familyNameLatin :value})})} />
 
                             {
-                                state.familyNameLatin && <ErrorMessge message={"رجاء أدخل لقبك بالأحرف اللاتينية"} />
+                                state.familyNameLatin && <ErrorMessage message={"رجاء أدخل لقبك بالأحرف اللاتينية"} />
                             }
                         </div>
 
@@ -102,10 +126,10 @@ export const RegisterForm = () => {
                             
                             <label htmlFor="firstNameArabic" >الاسم (بالأحرف العربية)</label>
                             
-                            <InputField name="firstNameArabic" direction="rtl" />
+                            <InputField name="firstNameArabic" direction="rtl" value={user.firstNameArabic} setValue={(value) => setUser((curUser) => {return({...curUser , firstNameArabic :value})})} />
 
                             {
-                                state.firstNameArabic && <ErrorMessge message={"رجاء أدخل اسمك بالأحرف العربية"} />
+                                state.firstNameArabic && <ErrorMessage message={"رجاء أدخل اسمك بالأحرف العربية"} />
                             }
                         </div>
 
@@ -113,44 +137,44 @@ export const RegisterForm = () => {
                             
                             <label htmlFor="familyNameArabic" >اللقب (بالأحرف العربية)</label>
                             
-                            <InputField name="familyNameArabic" direction="rtl" />
+                            <InputField name="familyNameArabic" direction="rtl"  value={user.familyNameArabic} setValue={(value) => setUser((curUser) => {return({...curUser , familyNameArabic :value})})} />
 
                             {
-                                state.familyNameArabic && <ErrorMessge message={"رجاء أدخل لقبك بالأحرف العربية"} />
+                                state.familyNameArabic && <ErrorMessage message={"رجاء أدخل لقبك بالأحرف العربية"} />
                             }
                         </div>
 
                         <div className="flex flex-col gap-1 ">
                             
-                            <label htmlFor="phoneNumber" >رقم هاتف الأب/الأم/الكفيل</label>
+                            <label htmlFor="phoneNumber" >{role === UserRole.STUDENT ? "رقم هاتف الأب/الأم/الكفيل" : "رقم الهاتف"}</label>
                             
-                            <InputField name="phoneNumber" />
+                            <InputField name="phoneNumber"  value={user.phoneNumber} setValue={(value) => setUser((curUser) => {return({...curUser , phoneNumber :value})})} />
 
                             {
-                                state.phoneNumber && <ErrorMessge message={"رجاء أدخل رقم هاتف صالح"} />
+                                state.phoneNumber && <ErrorMessage message={"رجاء أدخل رقم هاتف صالح"} />
                             }
                         </div>
 
-                        <div className="flex flex-col gap-1 col-start-1 md:col-span-2">
+                        <div className="flex flex-col gap-1 col-start-1 -col-end-1">
                             <label htmlFor="borth-date" >تاريخ الميلاد</label>
                             <div className="grid grid-cols-3 gap-x-2">
-                                <DropDawnSelector value={bornDate.day} setValue={(v) => {setBornDate({...bornDate , day : v})}} list={getListDays(bornDate.month , bornDate.year)}  />
-                                <DropDawnSelector value={bornDate.month} setValue={(v) => {setBornDate({...bornDate , month : v})}} list={Object.values(months)}  />
-                                <DropDawnSelector value={bornDate.year} setValue={(v) => {setBornDate({...bornDate , year : v})}} list={years()}  />
+                                <DropDownSelector value={bornDate.day} setValue={(v) => {setBornDate({...bornDate , day : v})}} list={getListDays(bornDate.month , bornDate.year)}  />
+                                <DropDownSelector value={bornDate.month} setValue={(v) => {setBornDate({...bornDate , month : v})}} list={Object.values(months)}  />
+                                <DropDownSelector value={bornDate.year} setValue={(v) => {setBornDate({...bornDate , year : v})}} list={years()}  />
                             </div>
 
                            
                         </div>
 
-                        <div className="col-start-1 md:col-span-2"></div>
+                        <div className="col-start-1 -col-end-1"></div>
 
-                        <div className="col-start-1 md:col-span-2 flex flex-col gap-1 ">
+                        <div className="col-start-1 -col-end-1 flex flex-col gap-1 ">
                             <label htmlFor="email" className="mt-8">البريد الالكتروني</label>
 
-                            <InputField name="email" type="email" />
+                            <InputField name="email" type="email"  value={user.email} setValue={(value) => setUser((curUser) => {return({...curUser , email :value})})} />
                             
                             {
-                                state.email && <ErrorMessge message={"رجاء أدخل بريدا الكترونيا صالحا"} />
+                                state.email && <ErrorMessage message={state.email} />
                             }
                         </div>
                     
@@ -158,10 +182,10 @@ export const RegisterForm = () => {
                             
                             <label htmlFor="password" >كلمة المرور</label>
                             
-                            <PasswordInput />
+                            <PasswordInput  value={user.password} setValue={(value) => setUser((curUser) => {return({...curUser , password :value})})} />
 
                             {
-                                state.password && <ErrorMessge message={state.password} />
+                                state.password && <ErrorMessage message={state.password} />
                             }
                         </div>
 
@@ -169,10 +193,10 @@ export const RegisterForm = () => {
 
                             <label htmlFor="confirm-password" >تأكيد كلمة المرور</label>
 
-                            <PasswordInput name="confirm-password" />
+                            <PasswordInput name="confirm-password"  value={user.confirmPassword} setValue={(value) => setUser((curUser) => {return({...curUser , confirmPassword :value})})} />
 
                             {
-                                state.confirPassword && <ErrorMessge message={"كلمة المرور غير مطابقة"} />
+                                state.confirmPassword && <ErrorMessage message={"كلمة المرور غير مطابقة"} />
                             }
                         
                         </div>
@@ -182,7 +206,7 @@ export const RegisterForm = () => {
 
 
                     <button type="submit" disabled={isPending} className="px-6 py-3 disabled:opacity-80 bg-radial from-green-700 hover:not-disabled:from-green-600 to-green-900 text-white rounded-md self-center mt-8">
-                        إنشاء الحساب
+                        {isPending ? "انتظر ..." : "إنشاء الحساب"}
                     </button>
 
                 </Form>
