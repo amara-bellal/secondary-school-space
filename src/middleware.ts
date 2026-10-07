@@ -1,6 +1,6 @@
 
 import { NextRequest, NextResponse } from "next/server";
-import { getPayloadData } from "./lib/functions/jwt_token";
+import { generateNewTokens, getPayloadData } from "./lib/functions/jwt_token";
 
 
 
@@ -10,6 +10,10 @@ export default async function middleware(req:NextRequest){
     const path = req.nextUrl.pathname ;
 
     const payload = await getPayloadData() ;
+
+    if(payload){
+        await generateNewTokens(payload)
+    }
 
     
     if(path.startsWith("/login") || path.startsWith("/register")){

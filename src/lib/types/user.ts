@@ -19,8 +19,8 @@ export type UserType = {
     phoneNumber :string ,    
     borthDate :string ,      
     role  :UserRole ,          
+    module? : string ,
     numberAbsences? : number , 
-
 }
 
 

@@ -20,6 +20,8 @@ export const DropDownSelector = (
 
     const [hide , setHide] = useState<boolean>(true) ;
 
+    if(!list.find( v => v === value)) setValue(list[list.length - 1])
+
     return(
         <div onClick={() => setHide(!hide)} className={`relative p-2 w-full text-center bg-green-100 rounded-sm border-2 border-green-500 focus:border-2 focus:outline-none focus:border-green-700`} >
             {value}

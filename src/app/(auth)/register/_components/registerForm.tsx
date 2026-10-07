@@ -12,6 +12,7 @@ import { getListDays, months } from "@/lib/types/months";
 import { createAccount } from "../_server_action/register";
 import { ListRolesSelector } from "./list_roles_selcetor";
 import { UserRole } from "@/lib/types/user";
+import { Modules } from "@/lib/types/module";
 
 export type RegisterError = {
     email? : string ,
@@ -47,7 +48,7 @@ const date = new Date() ;
 const years = ():number[] => {
     const lastYear = date.getFullYear() ;
     const _years = [] ;
-    for(let offset = 0 ; offset < 40 ; offset ++){
+    for(let offset = 0 ; offset < 100 ; offset ++){
         _years.push(lastYear - offset) ;
     }
 
@@ -75,10 +76,11 @@ export const RegisterForm = () => {
 
     const [bornDate , setBornDate] = useState<BornDate>({day : date.getDate() , month : Object.values(months)[date.getMonth()] , year : date.getFullYear() })
     const [role , setRole] = useState<UserRole>(UserRole.STUDENT) ;
+    const [module , setModule] = useState<Modules>(Modules.ARABIC) ;
 
     return(
-        <div className="center min-h-screen p-5">
-            <div className="p-0  bg-white overflow-hidden w-full md:w-160 flex flex-col rounded-xl shadow-[0_3px_5px_#0005]">
+        <div className="center min-h-screen px-1 py-5">
+            <div className="p-0  bg-white overflow-hidden max-w-full w-[640px] flex flex-col rounded-xl shadow-[0_3px_5px_#0005]">
 
                 <div className="center w-full h-28 bg-radial from-green-700 to-green-900 text-[2rem] text-white font-bold">
                     إنشاء حساب
@@ -87,7 +89,8 @@ export const RegisterForm = () => {
                 <Form action={(data:FormData) => {
                     data.set("borth-date" , `${bornDate.day} ${bornDate.month} ${bornDate.year}`);
                     data.set("role" , role);
-                    return actionForm(data);
+                    data.set("module" , module);
+                    actionForm(data);
                 }} className="max-w-full flex flex-col items-end gap-2 w-full p-3  "  >
 
                    
@@ -154,6 +157,18 @@ export const RegisterForm = () => {
                                 state.phoneNumber && <ErrorMessage message={"رجاء أدخل رقم هاتف صالح"} />
                             }
                         </div>
+
+                        {
+                            role === UserRole.TEACHER  &&
+
+                            <div className="flex flex-col gap-1 ">
+                                
+                                <label htmlFor="module" >مادة التدريس</label>
+                                
+                                <DropDownSelector list={Object.values(Modules)}  value={module} setValue={(v) => setModule(v)} />
+
+                            </div>
+                        }
 
                         <div className="flex flex-col gap-1 col-start-1 -col-end-1">
                             <label htmlFor="borth-date" >تاريخ الميلاد</label>

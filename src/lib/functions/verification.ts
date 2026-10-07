@@ -10,7 +10,7 @@ function isInRangeChars(char:string , start:string , end:string):boolean{
 export function verifyPassword(password:string): string | undefined{
 
 
-    if(password.length < 8 || password.length > 32) return "كلمة يجب أن تكون مكونة من 8 إلى 32 حرف فقط" ;
+    if(password.length < 8 || password.length > 32) return "كلمة المرور يجب أن تكون مكونة من 8 إلى 32 حرف فقط" ;
     
     const chars = password.split("");
 

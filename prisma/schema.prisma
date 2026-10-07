@@ -26,6 +26,7 @@ model User {
   phoneNumber         String
   borthDate           String
   role                String
+  module              String?
   numberAbsences      Int         @default(0)
   //notifications       Notification[]  @relation()
 }

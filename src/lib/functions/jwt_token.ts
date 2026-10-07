@@ -1,6 +1,6 @@
 "use server";
 
-import { jwtVerify, SignJWT } from "jose"
+import { jwtVerify, SignJWT , errors} from "jose"
 import { PayloadTokenType } from "../types/user"
 import { cookies } from "next/headers";
 
@@ -26,7 +26,7 @@ export async function createAccessToken(payload:PayloadTokenType){
 export async function createRefreshToken(payload:PayloadTokenType){
 
     const token = await new SignJWT(payload)
-            .setProtectedHeader({alg : "HS256"})
+            .setProtectedHeader({alg : "HS384"})
             .setIssuedAt()
             .setExpirationTime("5d")
             .sign(secretRefreshTokenKey) ;
@@ -40,8 +40,9 @@ export async function getPayloadFromAccessToken(token:string){
         const {payload} = await jwtVerify(token , secretAccessTokenKey) ;
 
         return payload as PayloadTokenType
-    }catch{
-        return null
+    }catch(e){
+        if(e instanceof errors.JWTExpired) return null
+        return {broken : true}
     }
 
 }
@@ -88,26 +89,37 @@ export async function getPayloadfromCookies(){
     const cookie = await cookies() 
 
     const accessToken = cookie.get("access-token")?.value
+
     if(accessToken){
         const payload = await getPayloadFromAccessToken(accessToken);
-        if(payload) return payload 
+        if(payload){
+
+            const broken = (payload as {broken:boolean}).broken
+            if(broken){
+                await deleteTokens()
+                return null
+            }
+
+            return payload as PayloadTokenType
+        } 
     }
 
+    
+    
     const refreshToken = cookie.get("refresh-token")?.value
+
     if(refreshToken){
         const payload = await getPayloadFromRefreshToken(refreshToken)
-        if(payload) return payload 
+        if(payload) return payload as PayloadTokenType
     }
 
     return null
 }
 
 export async function getPayloadData(){
-    const payload = await getPayloadfromCookies()
 
-    if(payload){
-        await generateNewTokens(payload)
-    }
+
+    const payload = await getPayloadfromCookies()
 
     return payload
 }

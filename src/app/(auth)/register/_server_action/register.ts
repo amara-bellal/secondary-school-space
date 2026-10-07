@@ -8,6 +8,7 @@ import bcrypt from "bcrypt"
 import { createUser, findUserByEmail } from "@/db/user_account/user";
 import { redirect } from "next/navigation";
 import { generateNewTokens } from "@/lib/functions/jwt_token";
+import { Modules } from "@/lib/types/module";
 
 
 
@@ -27,6 +28,7 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
     const familyNameArabic = (data.get("familyNameArabic") as string).trim() ;
     const phoneNumber = (data.get("phoneNumber") as string).trim() ;
     const role = data.get("role") as UserRole ;
+    const module = data.get("module") as Modules ;
 
     
 
@@ -72,6 +74,8 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
         role ,
         borthDate ,
     }
+
+    if(role === UserRole.TEACHER) user.module = module
 
 
     const result = await createUser(user);

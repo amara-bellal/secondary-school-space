@@ -9,17 +9,17 @@ import { useState } from "react";
 export function LogoutButton(){
 
     const [disabled , setDesibled] = useState<boolean>(false)
+    const router = useRouter()
 
-    async function logout(){
+    const logout = async () => {
         setDesibled(true)
         await deleteTokens();
-        const router = useRouter()
-        router.replace("/login")
+        router.refresh()
         setDesibled(false)
     }
 
     return(
-       <button disabled={disabled} onClick={e => logout()} className="h-full rounded-sm px-3 text-white bg-green-900 hover:bg-green-800">
+       <button disabled={disabled} onClick={e => logout()} className="h-full rounded-sm px-3 text-white bg-red-900 hover:bg-red-800">
             تسجيل الخروج
         </button> 
     );
