@@ -30,7 +30,7 @@ export const LoginForm = () => {
                     تسجيل الدخول
                 </div>
 
-                <Form action={actionForm} className="max-w-full flex flex-col items-end gap-2 w-full p-3  ">
+                <Form action={actionForm} className="max-w-full flex flex-col items-start gap-2 w-full p-3  ">
 
                     {
                         state.notFound && <ErrorMessage message={"البريد الاكتروني أو كلمة المرور خاطئة"} />

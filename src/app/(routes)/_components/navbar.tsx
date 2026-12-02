@@ -6,7 +6,7 @@ import { getPayloadData } from "@/lib/functions/jwt_token";
 
 
 
-type NavLink = {
+export type NavLink = {
     name : string ,
     path : string
 }
@@ -27,7 +27,7 @@ export const NavBar = ({ isSignin  , otherLinks = []} : { isSignin: boolean , ot
     ]
 
     return(
-        <nav className={`sticky z-1 px-2  top-0 h-[3rem] shadow-black shadow-md w-full flex flex-row-reverse justify-between ${style.navBar}`}>
+        <nav className={`sticky z-1 px-2  top-0 h-[3rem] shadow-black shadow-md w-full flex flex-row justify-between ${style.navBar}`}>
             <Link href={"/"} className="py-1 px-2 h-full">
                 <img  
                     src={"/images/logo/primary_logo.png"}
@@ -36,7 +36,7 @@ export const NavBar = ({ isSignin  , otherLinks = []} : { isSignin: boolean , ot
                 />
             </Link>
 
-            <div className="h-full flex flex-row-reverse">
+            <div className="h-full flex flex-row">
                 {links.map((link , index) => (
                     <Link key={index} href={link.path} className="block px-3 py-2.5 h-full text-white hover:bg-[#fff2] transition-colors transform-border hover:border-b-2 hover:border-b-white">
                         {link.name}

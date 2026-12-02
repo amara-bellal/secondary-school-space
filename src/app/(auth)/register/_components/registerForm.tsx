@@ -8,11 +8,12 @@ import { ErrorMessage } from "../../_components/error_message";
 import { PasswordInput } from "../../_components/password_input";
 import { InputField } from "../../_components/input_field";
 import { DropDownSelector } from "../../_components/drop_down_selector";
-import { getListDays, months } from "@/lib/types/months";
+import { getListDays, months } from "@/lib/enums/months";
 import { createAccount } from "../_server_action/register";
 import { ListRolesSelector } from "./list_roles_selcetor";
 import { UserRole } from "@/lib/types/user";
-import { Modules } from "@/lib/types/module";
+import { ModulesType } from "@/lib/enums/module";
+import { AllCategories, getCategoriesOfStudyYear, getNameStudyLevel, getNumberStudyYear } from "@/lib/enums/categories";
 
 export type RegisterError = {
     email? : string ,
@@ -22,7 +23,11 @@ export type RegisterError = {
     familyNameLatin? : boolean ,
     firstNameArabic? : boolean ,
     familyNameArabic? : boolean ,
-    phoneNumber? : boolean 
+    phoneNumber? : boolean ,
+    borthDate? : boolean ,
+    module? : boolean ,
+    studyYear? : boolean ,
+    category? : boolean ,
 }
 
 type UserDataForm = {
@@ -38,9 +43,9 @@ type UserDataForm = {
 
 
 type BornDate = {
-    day : number ,
-    month : months ,
-    year : number
+    day : number | "-" ,
+    month : months | "-" ,
+    year : number | "-"
 }
 
 const date = new Date() ;
@@ -74,9 +79,11 @@ export const RegisterForm = () => {
         phoneNumber :"" ,
     });
 
-    const [bornDate , setBornDate] = useState<BornDate>({day : date.getDate() , month : Object.values(months)[date.getMonth()] , year : date.getFullYear() })
+    const [bornDate , setBornDate] = useState<BornDate>({day : "-" , month : "-" , year : "-" })
     const [role , setRole] = useState<UserRole>(UserRole.STUDENT) ;
-    const [module , setModule] = useState<Modules>(Modules.ARABIC) ;
+    const [module , setModule] = useState<ModulesType | "-">("-") ;
+    const [category , setCategory] = useState<AllCategories | "-">("-")
+    const [studyYear , setStudyYear] = useState<string>("-")
 
     return(
         <div className="center min-h-screen px-1 py-5">
@@ -90,6 +97,8 @@ export const RegisterForm = () => {
                     data.set("borth-date" , `${bornDate.day} ${bornDate.month} ${bornDate.year}`);
                     data.set("role" , role);
                     data.set("module" , module);
+                    data.set("category" , category);
+                    data.set("study-year" , studyYear );
                     actionForm(data);
                 }} className="max-w-full flex flex-col items-end gap-2 w-full p-3  "  >
 
@@ -165,19 +174,58 @@ export const RegisterForm = () => {
                                 
                                 <label htmlFor="module" >مادة التدريس</label>
                                 
-                                <DropDownSelector list={Object.values(Modules)}  value={module} setValue={(v) => setModule(v)} />
+                                <DropDownSelector list={Object.values(ModulesType)}  value={module} setValue={(v) => setModule(v)} />
 
+                                {
+                                    state.module && <ErrorMessage message={"رجاء أدخل مادة التدريس"} />
+                                }
                             </div>
                         }
+
+                        {
+                            role === UserRole.STUDENT  &&
+                            <>
+                                <div className="flex flex-col gap-1 ">
+                                    
+                                    <label htmlFor="study-year" >المستوى الدراسي</label>
+                                    
+                                    <DropDownSelector list={[1 , 2 , 3].map(v => getNameStudyLevel(v))}  value={studyYear} setValue={(v) => setStudyYear(v)} />
+
+                                    {
+                                        state.studyYear && <ErrorMessage message={"رجاء أدخل مستواك الدراسي"} />
+                                    }
+                                </div>
+                                
+                                {
+
+                                    (studyYear !== "-" ) &&
+
+                                    <div className="flex flex-col gap-1 ">
+                                        
+                                        <label htmlFor="module" >الشعبة</label>
+                                        
+                                        <DropDownSelector list={getCategoriesOfStudyYear(getNumberStudyYear(studyYear))}  value={category} setValue={(v) => setCategory(v)} />
+
+                                        {
+                                            state.category && <ErrorMessage message={"رجاء أدخل شعبتك"} />
+                                        }
+                                    </div>
+                                }
+                            </>
+                        }
+
 
                         <div className="flex flex-col gap-1 col-start-1 -col-end-1">
                             <label htmlFor="borth-date" >تاريخ الميلاد</label>
                             <div className="grid grid-cols-3 gap-x-2">
-                                <DropDownSelector value={bornDate.day} setValue={(v) => {setBornDate({...bornDate , day : v})}} list={getListDays(bornDate.month , bornDate.year)}  />
+                                <DropDownSelector value={bornDate.day} setValue={(v) => {setBornDate({...bornDate , day : v})}} list={getListDays(bornDate.month , bornDate.year === "-" ? date.getFullYear() : bornDate.year)}  />
                                 <DropDownSelector value={bornDate.month} setValue={(v) => {setBornDate({...bornDate , month : v})}} list={Object.values(months)}  />
                                 <DropDownSelector value={bornDate.year} setValue={(v) => {setBornDate({...bornDate , year : v})}} list={years()}  />
                             </div>
 
+                            {
+                                state.borthDate && <ErrorMessage message={"رجاء أدخل تاريخ ميلادك الكامل"} />
+                            }
                            
                         </div>
 

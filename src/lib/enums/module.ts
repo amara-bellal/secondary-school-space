@@ -1,7 +1,7 @@
 
 
 
-export enum Modules {
+export enum ModulesType {
     MATH = "الرياضيات" ,
     ARABIC = "اللغة العربية" ,
     ISLAM = "التربية الإسلامية" ,

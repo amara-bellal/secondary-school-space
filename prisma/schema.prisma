@@ -23,17 +23,74 @@ model User {
   familyNameLatin     String
   firstNameArabic     String      
   familyNameArabic    String
-  phoneNumber         String
+  phoneNumber         String  
   borthDate           String
   role                String
+  studyYear           Int?        @db.SmallInt
+  category            String?
   module              String?
   numberAbsences      Int         @default(0)
-  //notifications       Notification[]  @relation()
+  files               File[]      @relation("fileSended")
+  notifications       Notification[]  @relation("getNotification")
+  groups              ChatGroup[]    @relation("leaderGroup")
+}
+
+model NotificationContent {
+  id                  String      @id @default(uuid()) 
+  sendedAt            DateTime    @default(now())
+  content             String      
+  notifications       Notification[]  @relation("content-notification")
 }
 
 model Notification {
   id                  String      @id @default(uuid()) 
-  content             String      
+  contentId           String      @unique
+  notificationContent NotificationContent  @relation("content-notification" , fields: [contentId] , references: [id])
+  reciever            User        @relation("getNotification" , fields: [recieverId] , references: [id], onDelete: Cascade )
+  recieverId          String      @unique
   isReaded            Boolean     @default(false)
-  isRemoved           Boolean     @default(false)
 }
+
+
+
+
+model File{
+  id                  String      @id @default(uuid()) 
+  createdAt           DateTime    @default(now())
+  name                String
+  path                String      @unique
+  teacherId           String      @unique
+  teacher             User        @relation("fileSended" , fields: [teacherId] , references: [id], onDelete: Cascade )
+  nature              String
+  studyYear           Int
+  categories          String
+  module              String
+}
+
+
+model ChatGroup{
+  id                  String      @id @default(uuid()) 
+  password            String      @default(cuid())
+  name                String
+  messages            Message[]  @relation("chatGroup")
+  creatorId           String      @unique
+  creator             User      @relation( "leaderGroup" ,  fields: [creatorId] , references: [id], onDelete: Cascade )
+  studyYear           Int        @db.SmallInt
+  category            String
+  module              String
+}
+
+
+
+model Message{
+  id                  String      @id @default(uuid()) 
+  content             String
+  createdAt           DateTime    @default(now())
+  groupId             String      @unique
+  group               ChatGroup      @relation("chatGroup" , fields: [groupId] , references: [id], onDelete: Cascade )
+  senderId            String         @unique
+}
+
+
+
+

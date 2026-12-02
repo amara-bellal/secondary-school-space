@@ -1,3 +1,7 @@
+import { AllCategories } from "../enums/categories"
+import { ModulesType } from "../enums/module"
+import { ChatGroupType } from "./chat_group"
+import { FileStudyType } from "./file"
 
 
 
@@ -19,9 +23,16 @@ export type UserType = {
     phoneNumber :string ,    
     borthDate :string ,      
     role  :UserRole ,          
-    module? : string ,
+    module? : ModulesType ,
     numberAbsences? : number , 
+    studyYear?  : number  ,
+    category? :  AllCategories  ,
+    files?  :   FileStudyType[] ,
+    notifications? :  Notification[]  ,
+    groups?    :    ChatGroupType[]  ,
 }
+
+export type UserWithoutRelationsType = Omit<UserType , "files" | "notifications" | "groups">
 
 
 export type PayloadTokenType = {

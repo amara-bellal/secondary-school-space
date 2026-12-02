@@ -12,7 +12,7 @@ export default async function middleware(req:NextRequest){
     const payload = await getPayloadData() ;
 
     if(payload){
-        await generateNewTokens(payload)
+        generateNewTokens(payload)
     }
 
     

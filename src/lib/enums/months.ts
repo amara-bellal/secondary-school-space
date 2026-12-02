@@ -17,7 +17,7 @@ export enum months {
 }
 
 
-export const getListDays = (month: months , year:number):number[] => {
+export const getListDays = (month: string , year:number):number[] => {
 
     const generateListNumbers = (end:number) => {
         const list = [] ;
@@ -38,5 +38,9 @@ export const getListDays = (month: months , year:number):number[] => {
         return generateListNumbers(30) ;
     }
 
-     return generateListNumbers(year % 4 == 0 ? 29 : 28) ;
+    if(month === months.fiv){
+        return generateListNumbers(year % 4 == 0 ? 29 : 28) ;
+    }
+
+    return generateListNumbers(30) ;
 }

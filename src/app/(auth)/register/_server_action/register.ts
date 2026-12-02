@@ -8,7 +8,8 @@ import bcrypt from "bcrypt"
 import { createUser, findUserByEmail } from "@/db/user_account/user";
 import { redirect } from "next/navigation";
 import { generateNewTokens } from "@/lib/functions/jwt_token";
-import { Modules } from "@/lib/types/module";
+import { ModulesType } from "@/lib/enums/module";
+import { AllCategories } from "@/lib/enums/categories";
 
 
 
@@ -28,8 +29,10 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
     const familyNameArabic = (data.get("familyNameArabic") as string).trim() ;
     const phoneNumber = (data.get("phoneNumber") as string).trim() ;
     const role = data.get("role") as UserRole ;
-    const module = data.get("module") as Modules ;
+    const module = data.get("module") as string ;
 
+    const studyYear = data.get("study-year") as string ;
+    const category = data.get("category") as string ;
     
 
     if(email === "") error.email = "رجاء أدخل بريدا الكترونيا صالحا"; 
@@ -48,6 +51,19 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
         if(!passwordError && confirmPassword !== password) error.confirmPassword = true;
     }
 
+    if(borthDate.split("").some(c => c === "-")){
+        error.borthDate = true ;
+    }
+
+    if(role === UserRole.STUDENT){
+        if(studyYear === "-") error.studyYear = true; 
+        else if(category === "-") error.category = true; 
+    }
+
+    if(role === UserRole.TEACHER){
+        if(module === "-") error.module = true; 
+    }
+
 
     
     const otherUser = await findUserByEmail(email);
@@ -60,8 +76,8 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
     
     
     const hashedPassword = await bcrypt.hash(password , 12)
-
-
+    
+    
     
     const user:UserType = {
         email ,
@@ -74,8 +90,16 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
         role ,
         borthDate ,
     }
+    
+    if(role === UserRole.TEACHER){
+        user.module = module as ModulesType;
+    }
+    
+    if(role === UserRole.STUDENT){
+        user.studyYear = Number(studyYear)
+        user.category = category as AllCategories;
+    }
 
-    if(role === UserRole.TEACHER) user.module = module
 
 
     const result = await createUser(user);

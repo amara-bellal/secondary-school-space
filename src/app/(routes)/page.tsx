@@ -33,7 +33,7 @@ export default async function Home() {
 
       </div>
 
-      <div className="flex flex-col gap-2 items-end py-16 px-10">
+      <div className="flex flex-col gap-2 items-start py-16 px-10">
         <h2 className="text-[2rem] font-extrabold" >
           المقدمة
         </h2>

@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: {
     default : "فضاء الثانوية" ,
-    template : "", 
+    template : "فضاء الثانوية | %s", 
   },
   
   icons : "/images/logo/primary_logo.png"
@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar">
+    <html lang="ar" >
       <body>
         {children}
       </body>

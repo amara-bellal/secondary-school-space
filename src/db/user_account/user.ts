@@ -1,17 +1,17 @@
 "use server"
 
-import { UserRole, UserType } from "@/lib/types/user"
+import { UserRole, UserType, UserWithoutRelationsType } from "@/lib/types/user"
 import {prisma} from "../global_prisma"
 
 
-export async function createUser(newUser:UserType){
+export async function createUser(user:UserType){
     
-    try{
+    const newUser = user as UserWithoutRelationsType;
 
-        
+    try{        
 
         const user = await prisma.user.create({
-            data : {...newUser}
+            data : {...newUser} ,
         });
 
         return {seccess : true , user }
