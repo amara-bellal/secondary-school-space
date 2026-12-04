@@ -56,6 +56,5 @@ export function getNameStudyLevel(studyYear : number){
 
 export function getNumberStudyYear(year:string){
     const index = [1 , 2 , 3].findIndex( v => year === getNameStudyLevel(v)) + 1
-    console.log(index)
     return index 
 }

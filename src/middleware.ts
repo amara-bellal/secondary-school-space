@@ -26,6 +26,6 @@ export default async function middleware(req:NextRequest){
 
 
 export const config = {
-    matcher : ["/login" , "/register" , "/"]
+    matcher : ["/login" , "/register"  , "/teacher/:path*" ]
 
 }

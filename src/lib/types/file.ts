@@ -6,8 +6,8 @@ import { UserType } from "./user"
 
 
 export type FileStudyType = {
-  id  : string   ,
-  createdAt  :  Date  ,
+  id?  : string   ,
+  createdAt?  :  Date  ,
   name :  string ,
   path  : string  ,
   teacherId :  string  ,
@@ -17,3 +17,6 @@ export type FileStudyType = {
   categories :  string  ,
   module :  ModulesType ,
 }
+
+
+export type FileWithoutRelations = Omit<FileStudyType , "teacher">

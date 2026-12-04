@@ -1,7 +1,7 @@
 "use server"
 
 
-import { findUserByEmail } from "@/db/user_account/user";
+import { findUserByEmail } from "@/db/user/user";
 import bcrypt from "bcrypt" ;
 import { LoginError } from "../_components/loginForm";
 import { PayloadTokenType } from "@/lib/types/user";

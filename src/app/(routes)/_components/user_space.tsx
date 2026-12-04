@@ -39,19 +39,18 @@ export const TeacherDrawer = ({url}:{url:string}) => {
         <>
             <DrawerItem data={{title : "لوحة التحكم" , icon : "dashboard" , path : `${url}`}} />
             
-            <DrawerItem data={{title : "ساحات المكالمة" , icon : "chat" , path:`${url}/groups`}} />
+            <DrawerItem data={{title : "الملف الشخصي" , icon : "profile" , path : `${url}/profile`  }} />
+            
                 
-            <DrawerItem data={{title : "فضاء شخصي" , icon : "dashboard"   }} >
-                <DrawerItem data={{title : "مجموعة" , icon : "chat"   }} >
-                    <DrawerItem data={{title : "محادثة" , icon : "chat" , path:`/`}} />
-                    <DrawerItem data={{title : "محادثة" , icon : "chat" , path:`${url}/hello`}} />
-                
-                </DrawerItem>
-                <DrawerItem data={{title : "ملفات" , icon : "chat"   }} >
-                    <DrawerItem data={{title : "محادثة" , icon : "chat" , path:`${url}/hello`}} />
-                    <DrawerItem data={{title : "محادثة" , icon : "chat" , path:`${url}/hello`}} />
-                
-                </DrawerItem>
+            <DrawerItem data={{title : "فضاء العمل" , icon : "job"   }} >
+                <DrawerItem data={{title : "استعمال الزمن" , icon : "clock"  , path:`${url}/mark` }} />
+                <DrawerItem data={{title : "تسجيل الغيابات" , icon : "mark"  , path:`${url}/student-absence` }} />
+                <DrawerItem data={{title : "تقييم التلميذ" , icon : "note"  , path:`${url}/mark` }} />
+            </DrawerItem>
+                    
+            <DrawerItem data={{title : "دعم التلميذ" , icon : "support"   }} >
+                <DrawerItem data={{title : "ساحات المحادثة" , icon : "chat" , path:`${url}/groups`}} />
+                <DrawerItem data={{title : "ساحة الملفات" , icon : "file" , path:`${url}/files`}} />        
             </DrawerItem>
         </>
     );

@@ -36,7 +36,24 @@ export async function findUserByEmail(email: string){
         return user ;
     }
     else{
-        return undefined ;
+        return null ;
+    }
+}
+
+
+export async function getUserById(id:string){
+
+    try{
+        const user = prisma.user.findFirst({
+            where : {
+                id
+            }
+        })
+
+        return user
+    }
+    catch{
+        return null
     }
 }
 

@@ -5,7 +5,7 @@ import { PayloadTokenType, UserRole, UserType } from "@/lib/types/user";
 import { RegisterError } from "../_components/registerForm";
 import { verifyPassword, verifyPhoneNumber } from "@/lib/functions/verification";
 import bcrypt from "bcrypt"
-import { createUser, findUserByEmail } from "@/db/user_account/user";
+import { createUser, findUserByEmail } from "@/db/user/user";
 import { redirect } from "next/navigation";
 import { generateNewTokens } from "@/lib/functions/jwt_token";
 import { ModulesType } from "@/lib/enums/module";

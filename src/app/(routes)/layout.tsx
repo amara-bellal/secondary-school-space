@@ -11,6 +11,7 @@ export default async function rootLayout(
     const payload = await getPayloadData()
     const isAuth = payload !== null ;
     const otherLinks:NavLink[] = [];
+
     if(payload?.role === UserRole.STUDENT){
         otherLinks.push({name : "فضاء التلميذ" , path : `/students/${payload.id}`});
     }
@@ -18,7 +19,7 @@ export default async function rootLayout(
         otherLinks.push({name : "فضاء الأستاذ" , path : `/teachers/${payload.id}`});
     }
     if(payload?.role === UserRole.ADMIN){
-        otherLinks.push({name : "لوحة التحكم" , path : `/admin`});
+        otherLinks.push({name : "فضاء الإدارة" , path : `/admin`});
     }
 
     return(

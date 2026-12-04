@@ -1,7 +1,7 @@
 import Image from "next/image";
 import style from "./_style/style.module.css"
 import { getPayloadData } from "@/lib/functions/jwt_token";
-import { countNumberUsersWithRole } from "@/db/user_account/user";
+import { countNumberUsersWithRole } from "@/db/user/user";
 import { UserRole } from "@/lib/types/user";
 
 
