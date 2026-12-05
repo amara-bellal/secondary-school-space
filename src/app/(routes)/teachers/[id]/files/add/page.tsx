@@ -5,53 +5,76 @@ import Form from "next/form"
 import { useActionState, useEffect, useState } from "react"
 import { addFile } from "../_lib/action";
 import { DropDownSelector } from "@/components/drop_down_selector";
-import { getNameStudyLevel, getNumberStudyYear, PrimaryCategories, SecondaryCategories } from "@/lib/enums/categories";
+import { AllCategories, getCategoriesOfStudyYear, getNameStudyLevel, getNumberStudyYear, PrimaryCategories, SecondaryCategories } from "@/lib/enums/categories";
 import { FileNature, getNameNatureFile } from "@/lib/enums/files";
 import { InputField } from "@/app/(auth)/_components/input_field";
+import { ErrorMessage } from "@/app/(auth)/_components/error_message";
+import { Spinner } from "@/components/spinner";
 
 
 
 export default function AddFilePage(){
 
 
-    const [state , addnewFile , isPending] = useActionState(addFile , false);
+    const [state , addnewFile , isPending] = useActionState(addFile , {});
 
 
     const [yearStudy , setYear] = useState<string | null>(null)
     const [nature , setNature] = useState<string | null>(null)
     const [categories , setCategories] = useState<boolean[]>([])
 
+
+
     useEffect(
         () => {
-            categories.splice(0 ,categories.length )
+            const newCategories = [...categories]
+            newCategories.splice(0 ,newCategories.length )
             if(getNumberStudyYear(yearStudy ?? "") === 1){
-                categories.fill(false , 0 , Object.values(PrimaryCategories).length - 1)
+                for(let i = 0 ; i < Object.values(PrimaryCategories).length ; i++)    newCategories.push(false)
             }
-            else{
-                categories.fill(false , 0 , Object.values(SecondaryCategories).length - 1)
+            else if(getNumberStudyYear(yearStudy ?? "") > 1){
+                for(let i = 0 ; i < Object.values(SecondaryCategories).length ; i++)    newCategories.push(false)
             }
+            
+            setCategories([...newCategories])
         }
         , [yearStudy]
     )
 
     return(
-        <div className="md:px-80  p-0 py-5">
+        <div className="center  p-5 py-5">
         <Form action={(formdata) => {
+            let categorieslist:AllCategories[] = []
+
+            if(yearStudy) for(let index = 0 ; index < categories.length ; index ++){
+                const e:boolean = categories[index]
+                if(e) categorieslist.push(getCategoriesOfStudyYear(getNumberStudyYear(yearStudy))[index]);
+            }
+
+            formdata.append("categories" , categorieslist.join("-"));
+            if(yearStudy) formdata.append("studyYear" , yearStudy)
+            if(nature) formdata.append("nature" , nature)
 
             addnewFile(formdata);
-        }} className=" p-5 flex flex-col [&>label]:font-semibold  gap-2 items-stretch border-2 border-gray-300 bg-white shadow-sm rounded-md" >
+        }} className=" p-5 flex flex-col [&>label]:font-semibold  gap-2 items-stretch w-140 w-max-full border-2 border-gray-300 bg-white shadow-sm rounded-md" >
+            
+            {state?.error && <ErrorMessage message="حدث خطأ ما أثناء الحفظ ، أعد المحاولة"/>}
             
             <label>الملف</label>
-            <input name="file" type="file" title={"das"} accept="application/pdf" required  className="border-2 border-green-800 rounded-md p-1 file:hover:cursor-pointer  file:py-3 file:ml-5  file:px-8 file:bg-radial file:from-green-600 file:hover:from-green-500 file:to-green-700 file:rounded-md file:text-white" />
+            <input name="file" type="file" contextMenu={"sdsa"} accept="application/pdf"  className="border-2 border-green-800 rounded-md p-1 file:hover:cursor-pointer  file:py-3 file:ml-5  file:px-8 file:bg-radial file:from-green-600 file:hover:from-green-500 file:to-green-700 file:rounded-md file:text-white" />
+            {state?.file && <ErrorMessage message="ارفع الملف المراد نشره بصيغة pdf"/>}
 
             <label>اسم الملف</label>
             <InputField name="name" type="text" direction="rtl"  />
+            {state?.name && <ErrorMessage message="ادخل اسم الملف"/>}
 
             <label>طبيعة محتوى الملف</label>
             <DropDownSelector list={Object.values(FileNature).map(e => getNameNatureFile(e as number) as string).filter(e => e !== "")}  setValue={e => setNature(e)} value={nature ?? "-"} />
+            {state?.nature && <ErrorMessage message="اختر طبيعة محتوى الملف"/>}
 
             <label>السنة الدراسية</label>
             <DropDownSelector list={[1,2,3].map(e => getNameStudyLevel(e))}  setValue={e => setYear(e)} value={yearStudy ?? "-"} />
+            {state?.year && <ErrorMessage message="اختر السنة الدراسية"/>}
 
             {
                 yearStudy && 
@@ -61,15 +84,17 @@ export default function AddFilePage(){
                         {
                             (getNumberStudyYear(yearStudy) === 1 ?
                             Object.values(PrimaryCategories) : Object.values(SecondaryCategories)).map( (c , index) => {
+                                const checked = categories.length > index && categories[index]
+                                console.log("checked ",c , " : " , checked)
                                 return(
-                                    <div key={`${c}`} className="flex gap-2">
-                                        <input key={`${c}`} type="checkbox" checked={categories[index]} onChange={    
+                                    <div key={`1${c}${yearStudy}`}  className="flex gap-2">
+                                        <input key={`2${c}${yearStudy}`} id={`2${c}${yearStudy}`} type="checkbox" checked={checked} onChange={    
                                             e => { 
-                                                    categories[index] = e.target.value === "true";  
-                                                    setCategories(categories)
+                                                    categories[index] = !categories[index];  
+                                                    setCategories([...categories])
                                                 }
-                                            }  className=""  />
-                                        <label>{c}</label>
+                                            }  className=" bg-green-500 rounded-md size-6  border-2 checked:border-green-500 border-gray-600 cursor-pointer text-white"  />
+                                        <label htmlFor={`2${c}${yearStudy}`}>{c}</label>
                                     </div>
                                 );
                             })
@@ -77,11 +102,12 @@ export default function AddFilePage(){
 
                         }
                     </div>
+                    {state?.categories && <ErrorMessage message="اختر شعبة واحدة على الأقل"/>}
                 </>
             }
 
-            <button type="submit" className="my-6 self-center py-2 px-8 bg-radial from-green-600 hover:from-green-500 to-green-700 rounded-md text-white">
-                إضافة
+            <button type="submit" disabled={isPending} className="my-6 self-center center h-10 w-26  px-8 bg-radial from-green-600 hover:from-green-500 to-green-700 rounded-md text-white">
+                { isPending ? <Spinner  color="white"/> : "إضافة"}
             </button>
 
         </Form>

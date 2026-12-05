@@ -23,8 +23,8 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
     const password = data.get("password") as string ;
     const confirmPassword = data.get("confirm-password") as string ;
     const borthDate = data.get("borth-date") as string ;
-    const firstNameLatin = (data.get("firstNameLatin") as string).trim() ;
-    const familyNameLatin = (data.get("familyNameLatin") as string).trim() ;
+    const firstNameLatin = (data.get("firstNameLatin") as string).trim().toLocaleLowerCase() ;
+    const familyNameLatin = (data.get("familyNameLatin") as string).trim().toLocaleLowerCase() ;
     const firstNameArabic = (data.get("firstNameArabic") as string).trim() ;
     const familyNameArabic = (data.get("familyNameArabic") as string).trim() ;
     const phoneNumber = (data.get("phoneNumber") as string).trim() ;
@@ -40,6 +40,8 @@ export async function createAccount(state:RegisterError , data : FormData):Promi
     if(familyNameLatin === "") error.familyNameLatin = true; 
     if(firstNameArabic === "") error.firstNameArabic = true; 
     if(familyNameArabic === "") error.familyNameArabic = true; 
+
+    
     
     if(phoneNumber === "" || verifyPhoneNumber(phoneNumber)) error.phoneNumber = true; 
     

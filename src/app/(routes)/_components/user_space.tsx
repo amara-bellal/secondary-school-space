@@ -17,7 +17,7 @@ export const UserSpace = ({role , id , children}:{role:UserRole , id:string , ch
 
         <div className="w-full h-full relative   flex flex-row  items-stretch">
             
-            <div className=" min-h-screen  self-start!  top-[1.5rem] px-1 pt-16  sticky  w-[240px] border-l-2 border-gray-200 bg-white ">
+            <div className=" min-h-screen  self-start!  top-[1.5rem] px-1 pt-16  sticky max-w-11/12 w-[240px] border-l-2 border-gray-200 bg-white ">
                 {role == UserRole.STUDENT ? null : ( role == UserRole.TEACHER ? <TeacherDrawer url={URL_BASE}/> : null)}
             </div>
             
