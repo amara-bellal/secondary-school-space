@@ -1,11 +1,15 @@
+"use client"
+
+import { Ref } from "react";
 
 
 
 
-export const Spinner = ({ color = "green-700"}:{ color?:string}) => {
+export function  Spinner({ size = 35, color = "green-700" , ref}:{size?:number , color?:string , ref?:Ref<HTMLDivElement>}){
+    
+    
     return (
-        <div className={`w-7 h-7 animate-spin rounded-full border-4 border-${color} border-b-[#0000]`}>
+        <div  style={{width : `${size}px` , height : `${size}px`}} className={` animate-spin rounded-full border-4 border-${color} border-b-[#0000]`} ref={ref} />
 
-        </div>
     );
 }

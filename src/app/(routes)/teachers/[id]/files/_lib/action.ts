@@ -1,6 +1,7 @@
 "use server"
 
 
+import { createFileinDB } from "@/db/files/file"
 import { getUserById } from "@/db/user/user"
 import { getNumberStudyYear } from "@/lib/enums/categories"
 import { ModulesType } from "@/lib/enums/module"
@@ -10,6 +11,7 @@ import { getPayloadData } from "@/lib/functions/jwt_token"
 import { generateRandomString } from "@/lib/functions/string"
 import { FileStudyType } from "@/lib/types/file"
 import { PayloadTokenType } from "@/lib/types/user"
+import { error } from "console"
 
 
 
@@ -63,9 +65,13 @@ export async function addFile(state:any , dataForm:FormData){
             teacherId : id,
         }
 
-        console.log(newFile)
+        //console.log(newFile)
 
-        return null
+        const {success : fileCreated} = await createFileinDB(newFile)
+        if(!fileCreated) return {error : true}
+
+        return {success : true}
+        
     }catch{
         return { error : true};
     }

@@ -19,7 +19,7 @@ export default async function middleware(req:NextRequest){
     if(path.startsWith("/login") || path.startsWith("/register")){
         if(payload) return NextResponse.redirect(new URL( "/" , req.url)) 
     }
-    else if(!payload) return NextResponse.redirect(new URL( "/login" , req.url))
+    else if(!payload) return NextResponse.redirect(new URL( "/" , req.url))
         
     
 }

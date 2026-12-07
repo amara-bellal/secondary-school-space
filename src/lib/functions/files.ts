@@ -1,4 +1,4 @@
-
+"use server"
 
 import fs from "fs/promises"
 
@@ -25,3 +25,6 @@ export async function createFile(file:File , path:string ){
         return {success : false}
     }
 }
+
+
+

@@ -24,9 +24,7 @@ export default function AddFilePage(){
     const [categories , setCategories] = useState<boolean[]>([])
 
 
-
-    useEffect(
-        () => {
+    const updateCategories = () => {
             const newCategories = [...categories]
             newCategories.splice(0 ,newCategories.length )
             if(getNumberStudyYear(yearStudy ?? "") === 1){
@@ -36,8 +34,11 @@ export default function AddFilePage(){
                 for(let i = 0 ; i < Object.values(SecondaryCategories).length ; i++)    newCategories.push(false)
             }
             
-            setCategories([...newCategories])
+            setCategories(categories => [...newCategories])
         }
+
+    useEffect(
+        updateCategories
         , [yearStudy]
     )
 
@@ -51,11 +52,14 @@ export default function AddFilePage(){
                 if(e) categorieslist.push(getCategoriesOfStudyYear(getNumberStudyYear(yearStudy))[index]);
             }
 
-            formdata.append("categories" , categorieslist.join("-"));
-            if(yearStudy) formdata.append("studyYear" , yearStudy)
-            if(nature) formdata.append("nature" , nature)
+            formdata.set("categories" , categorieslist.join("-"));
+            if(yearStudy) formdata.set("studyYear" , yearStudy)
+            if(nature) formdata.set("nature" , nature)
 
             addnewFile(formdata);
+            updateCategories()
+            
+
         }} className=" p-5 flex flex-col [&>label]:font-semibold  gap-2 items-stretch w-140 w-max-full border-2 border-gray-300 bg-white shadow-sm rounded-md" >
             
             {state?.error && <ErrorMessage message="حدث خطأ ما أثناء الحفظ ، أعد المحاولة"/>}
@@ -80,18 +84,17 @@ export default function AddFilePage(){
                 yearStudy && 
                 <>
                     <label>الشعب المعنية</label>
-                    <div className="grid grid-cols-[1fr] md:grid-cols-[1fr_1fr] gap-x-4 gap-y-1 ">
+                    <div key={"categories"} className="grid grid-cols-[1fr] md:grid-cols-[1fr_1fr] gap-x-4 gap-y-1 ">
                         {
                             (getNumberStudyYear(yearStudy) === 1 ?
                             Object.values(PrimaryCategories) : Object.values(SecondaryCategories)).map( (c , index) => {
-                                const checked = categories.length > index && categories[index]
-                                console.log("checked ",c , " : " , checked)
+                                const checked:boolean = categories.length > index && categories[index]
                                 return(
                                     <div key={`1${c}${yearStudy}`}  className="flex gap-2">
                                         <input key={`2${c}${yearStudy}`} id={`2${c}${yearStudy}`} type="checkbox" checked={checked} onChange={    
-                                            e => { 
-                                                    categories[index] = !categories[index];  
-                                                    setCategories([...categories])
+                                            (e) => { 
+                                                    categories[index] = e.target.checked;  
+                                                    setCategories(categories => [...categories])
                                                 }
                                             }  className=" bg-green-500 rounded-md size-6  border-2 checked:border-green-500 border-gray-600 cursor-pointer text-white"  />
                                         <label htmlFor={`2${c}${yearStudy}`}>{c}</label>
@@ -107,7 +110,7 @@ export default function AddFilePage(){
             }
 
             <button type="submit" disabled={isPending} className="my-6 self-center center h-10 w-26  px-8 bg-radial from-green-600 hover:from-green-500 to-green-700 rounded-md text-white">
-                { isPending ? <Spinner  color="white"/> : "إضافة"}
+                { isPending ? <Spinner size={25} color="white"/> : "إضافة"}
             </button>
 
         </Form>

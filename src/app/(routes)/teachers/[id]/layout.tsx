@@ -2,6 +2,7 @@ import { getPayloadData } from "@/lib/functions/jwt_token";
 import { UserRole } from "@/lib/types/user";
 import { redirect } from "next/navigation"; 
 import { UserSpace } from "../../_components/user_space";
+import { ClientContext } from "@/components/context";
 
 
 
@@ -18,9 +19,11 @@ export default async function TeacherSidePage({params , children}:{params : Prom
     if(id !== tokenId || role !== UserRole.TEACHER ) redirect("/") ;
 
     return(
-        <UserSpace role={role} id={id}>
-            {children}
-        </UserSpace>
+        <ClientContext id={id}>
+            <UserSpace role={role} id={id}>
+                {children}
+            </UserSpace>
+        </ClientContext>
     );
 
 

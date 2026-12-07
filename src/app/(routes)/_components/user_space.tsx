@@ -49,7 +49,7 @@ export const TeacherDrawer = ({url}:{url:string}) => {
             </DrawerItem>
                     
             <DrawerItem data={{title : "دعم التلميذ" , icon : "support"   }} >
-                <DrawerItem data={{title : "ساحات المحادثة" , icon : "chat" , path:`${url}/groups`}} />
+                <DrawerItem data={{title : "ساحة المحادثات" , icon : "chat" , path:`${url}/groups`}} />
                 <DrawerItem data={{title : "ساحة الملفات" , icon : "file" , path:`${url}/files`}} />        
             </DrawerItem>
         </>

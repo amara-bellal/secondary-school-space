@@ -1,6 +1,6 @@
 "use client"
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React, { useMemo, useState } from "react";
 import { BiChat, BiLeftArrow, BiSolidDashboard, BiSupport } from "react-icons/bi";
 import { CgProfile } from "react-icons/cg";
@@ -27,12 +27,13 @@ export type DrawerItemType = {
 export const DrawerItem = ({data , children}:{data:DrawerItemType , children?:React.ReactNode}) => {
 
     const router = useRouter();
+    const path = usePathname();
 
     const id = `${data.icon}${data.title}`
 
     return(
         <div className="w-full flex flex-col gap-1">
-            <div className="p-1 gap-2 relative flex flex-row items-center w-full rounded-sm hover:cursor-pointer  hover:bg-green-300" onClick={
+            <div className={`p-1 gap-2 relative flex flex-row items-center w-full rounded-sm hover:cursor-pointer ${path === data.path && "bg-green-200"}  hover:bg-green-300`} onClick={
                 e => {
                     if(data.path) {
                         
