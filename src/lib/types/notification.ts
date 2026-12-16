@@ -13,9 +13,7 @@ export type Notification = {
   id :   string     ,
   idContent :   string     ,
   notificationContent? : NotificationContent, 
-  sendedAt :   Date  ,  
   recieverId :  string ,    
   reciever? :   UserType  ,     
-  content  :   string     , 
   isReaded  :  boolean ,
 }

@@ -15,12 +15,12 @@ export async function createFileinDB(file:FileStudyType){
 
     try{        
 
-        const file = await prisma.file.create({
+        const resfile = await prisma.file.create({
             data : {...newFile} ,
         });
 
-        return {success : true , file }
-    }catch{
+        return {success : true , file : resfile }
+    }catch(e){
         return {success : false}
     }
 
@@ -64,6 +64,9 @@ export async function fetchFilesByOwnerId(ownerId:string , options: Partial<Omit
                 },
                 skip : numFiles * page ,
                 take : numFiles ,
+                orderBy : {
+                    createdAt : "asc"
+                }
             })
         ])
         return [numberFiles , files] as [number , FileStudyType[]]

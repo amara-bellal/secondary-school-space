@@ -11,6 +11,7 @@ import { Spinner } from "@/components/spinner";
 import { useInfiniteScroll } from "@/lib/hooks/infinite_scroll";
 import { fetchFilesByOwnerId } from "@/db/files/file";
 import { ContextID } from "@/components/context";
+import { PiPlusCircle } from "react-icons/pi";
 
 
 
@@ -39,15 +40,21 @@ export default function FilesViewPage(){
                 </Link>
 
             </div>
-
-            <ul className="w-full grid  md:grid-cols-2 2xl:grid-cols-3 gap-x-2 gap-y-2 ">
-                {
-                    files.map(
-                        file => <FileCard key={file.id} file={file} />
-                    )
-                }
-            </ul>
             
+            {
+                files.length > 0 &&
+
+                <ul className="w-full grid  md:grid-cols-2 *:h-30  gap-x-2 gap-y-2 ">
+                    <Link href={"files/add"} className="center border-4 border-green-700 text-6xl font-extrabold text-green-700 rounded-lg border-dashed hover:border-green-600 hover:text-green-600">
+                        <PiPlusCircle/>
+                    </Link>
+                    {
+                        files.map(
+                            file => <FileCard key={file.id} file={file} />
+                        )
+                    }
+                </ul>
+            }
 
             {allFetched || (error && null) ||  <Spinner size={55} ref={ref} />}
             

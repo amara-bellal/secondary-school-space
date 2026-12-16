@@ -1,0 +1,32 @@
+
+
+@keyframes smooth-in-out {
+    0% {
+        transform: translateX(-120%);
+        left : 0;
+    } 
+
+    10% {
+        transform: translateX(0);
+        left : 32px;
+    }
+
+
+    90% {
+        transform: translateX(0);
+        left : 32px;
+    }
+
+    100% {
+        transform: translateX(-120%);
+        left : 0;
+    }
+}
+
+
+
+.yiewport-message {
+    animation-name: smooth-in-out;
+    animation-duration: 8s;
+    animation-timing-function: ease-in-out;
+}

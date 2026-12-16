@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ErrorMessage } from "../../_components/error_message";
 import { PasswordInput } from "../../_components/password_input";
 import { InputField } from "../../_components/input_field";
-import { DropDownSelector } from "../../_components/drop_down_selector";
+import { DropDownSelector } from "@/components/drop_down_selector";
 import { getListDays, months } from "@/lib/enums/months";
 import { createAccount } from "../_server_action/register";
 import { ListRolesSelector } from "./list_roles_selcetor";

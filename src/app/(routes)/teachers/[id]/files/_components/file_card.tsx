@@ -16,7 +16,7 @@ export const FileCard = ({file}:{file:FileStudyType}) => {
 
     return(
 
-        <li className="w-full  flex flex-col relative overflow-hidden gap-3 rounded-md bg-white p-3 shadow-sm hover:scale-102 hover:ring-4  ring-green-600  transition-all duration-200">
+        <li className="w-full   flex flex-col justify-between relative overflow-hidden gap-3  rounded-md bg-white p-3 pt-6 pr-6 shadow-sm hover:scale-101 hover:shadow-[0_0_6px_#080]  ring-green-600  hover:z-10  transition-all duration-200">
 
             <div  className="absolute bg-green-700 top-0 right-0 rotate-45 w-30 h-10  translate-x-1/2  -translate-y-1/2" />
 
@@ -24,14 +24,13 @@ export const FileCard = ({file}:{file:FileStudyType}) => {
                 <FaRegFilePdf/>
                 <span>{file.name}</span>
             </h3>
-            <div className="grid grid-cols-3 gap-x-2 *:text-lg  *:text-white *:gap-2  *:p-1.5 *:rounded-sm *:w-full ">
+            <div className="grid grid-cols-3 gap-x-2 self-end  *:text-2xl *:text-green-600 *:hover:text-green-500  *:gap-2  *:p-1.5 *:rounded-sm *:w-full ">
 
-                <Link className="bg-blue-600 hover:bg-blue-500 center" href={"/" + file.path} target="_blank">
+                <Link className=" center" href={"/" + file.path} target="_blank">
                     <RxOpenInNewWindow/>
-                    فتح
                 </Link>
 
-                <button className="bg-green-700  hover:bg-green-600 center" onClick={
+                <button className=" center" onClick={
                     async () => {
 
                         const {success} = await downloadFile(file.path , file.name);
@@ -39,16 +38,15 @@ export const FileCard = ({file}:{file:FileStudyType}) => {
                     }
                 }>
                     <BiDownload/>
-                    تحميل
                 </button>
 
-                <button className="bg-red-600 hover:bg-red-500 center" onClick={
+                <button className="center" onClick={
                     () => {
 
                     }
                 }>
                     <BiSolidPencil/>
-                    تعديل
+                    
                 </button>
                 
             </div>

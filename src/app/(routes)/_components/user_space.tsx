@@ -1,6 +1,10 @@
+"use client"
+
 import { UserRole } from "@/lib/types/user";
 import { DrawerItem, DrawerItemType } from "./drawer_item";
 import { BiHome } from "react-icons/bi";
+import { useRef } from "react";
+import { useClickOutBox } from "@/lib/hooks/click_outbox";
 
 
 
@@ -12,10 +16,9 @@ export const UserSpace = ({role , id , children}:{role:UserRole , id:string , ch
 
     const URL_BASE = role == UserRole.STUDENT ? `/students/${id}` : ( role == UserRole.TEACHER ? `/teachers/${id}` : `/admin`) ;
 
-
     return(
 
-        <div className="w-full h-full relative   flex flex-row  items-stretch">
+        <div  className="w-full h-full relative   flex flex-row  items-stretch">
             
             <div className=" min-h-screen  self-start!  top-[1.5rem] px-1 pt-16  sticky max-w-11/12 w-[240px] border-l-2 border-gray-200 bg-white ">
                 {role == UserRole.STUDENT ? null : ( role == UserRole.TEACHER ? <TeacherDrawer url={URL_BASE}/> : null)}

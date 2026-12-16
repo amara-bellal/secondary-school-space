@@ -44,11 +44,14 @@ model NotificationContent {
 
 model Notification {
   id                  String      @id @default(uuid()) 
-  contentId           String      @unique
+  contentId           String      
   notificationContent NotificationContent  @relation("content-notification" , fields: [contentId] , references: [id])
   reciever            User        @relation("getNotification" , fields: [recieverId] , references: [id], onDelete: Cascade )
-  recieverId          String      @unique
+  recieverId          String      
   isReaded            Boolean     @default(false)
+  
+
+  @@unique([contentId , recieverId])
 }
 
 
@@ -59,7 +62,7 @@ model File{
   createdAt           DateTime    @default(now())
   name                String
   path                String      @unique
-  teacherId           String      @unique
+  teacherId           String      
   teacher             User        @relation("fileSended" , fields: [teacherId] , references: [id], onDelete: Cascade )
   nature              String
   studyYear           Int
@@ -73,7 +76,7 @@ model ChatGroup{
   password            String      @default(cuid())
   name                String
   messages            Message[]  @relation("chatGroup")
-  creatorId           String      @unique
+  creatorId           String      
   creator             User      @relation( "leaderGroup" ,  fields: [creatorId] , references: [id], onDelete: Cascade )
   studyYear           Int        @db.SmallInt
   category            String
@@ -86,9 +89,9 @@ model Message{
   id                  String      @id @default(uuid()) 
   content             String
   createdAt           DateTime    @default(now())
-  groupId             String      @unique
+  groupId             String      
   group               ChatGroup      @relation("chatGroup" , fields: [groupId] , references: [id], onDelete: Cascade )
-  senderId            String         @unique
+  senderId            String         
 }
 
 

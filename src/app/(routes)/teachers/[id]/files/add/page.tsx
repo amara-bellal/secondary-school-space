@@ -10,6 +10,7 @@ import { FileNature, getNameNatureFile } from "@/lib/enums/files";
 import { InputField } from "@/app/(auth)/_components/input_field";
 import { ErrorMessage } from "@/app/(auth)/_components/error_message";
 import { Spinner } from "@/components/spinner";
+import { ViewPortMessage } from "@/components/viewport_message";
 
 
 
@@ -20,6 +21,7 @@ export default function AddFilePage(){
 
 
     const [yearStudy , setYear] = useState<string | null>(null)
+    const [name , setName] = useState<string >("")
     const [nature , setNature] = useState<string | null>(null)
     const [categories , setCategories] = useState<boolean[]>([])
 
@@ -42,11 +44,22 @@ export default function AddFilePage(){
         , [yearStudy]
     )
 
+    console.log("error : " , state?.error)
+    
     return(
-        <div className="center  p-5 py-5">
+        <div className="center  p-5 py-12">
+
+            {
+                state?.error && <ViewPortMessage key={"error"} degree={"critical"}  message={"حدث خطأ ما أثناء الحفظ ، أعد المحاولة"} />
+            }
+
+            {
+                state?.success && <ViewPortMessage key={"success"} degree={"success"} message={"تم حفظ الملف بنجاح"} />
+            }
+
         <Form action={(formdata) => {
             let categorieslist:AllCategories[] = []
-
+            
             if(yearStudy) for(let index = 0 ; index < categories.length ; index ++){
                 const e:boolean = categories[index]
                 if(e) categorieslist.push(getCategoriesOfStudyYear(getNumberStudyYear(yearStudy))[index]);
@@ -59,17 +72,16 @@ export default function AddFilePage(){
             addnewFile(formdata);
             updateCategories()
             
-
+            
         }} className=" p-5 flex flex-col [&>label]:font-semibold  gap-2 items-stretch w-140 w-max-full border-2 border-gray-300 bg-white shadow-sm rounded-md" >
             
-            {state?.error && <ErrorMessage message="حدث خطأ ما أثناء الحفظ ، أعد المحاولة"/>}
             
-            <label>الملف</label>
-            <input name="file" type="file" contextMenu={"sdsa"} accept="application/pdf"  className="border-2 border-green-800 rounded-md p-1 file:hover:cursor-pointer  file:py-3 file:ml-5  file:px-8 file:bg-radial file:from-green-600 file:hover:from-green-500 file:to-green-700 file:rounded-md file:text-white" />
+            <label >الملف</label>
+            <input  name="file" type="file" contextMenu={"sdsa"} accept="application/pdf"  className="border-2 border-green-800 rounded-md p-1 file:hover:cursor-pointer  file:py-3 file:ml-5  file:px-8 file:bg-radial file:from-green-600 file:hover:from-green-500 file:to-green-700 file:rounded-md file:text-white" />
             {state?.file && <ErrorMessage message="ارفع الملف المراد نشره بصيغة pdf"/>}
 
-            <label>اسم الملف</label>
-            <InputField name="name" type="text" direction="rtl"  />
+            <label htmlFor="name">اسم الملف</label>
+            <InputField name="name" type="text" value={name} direction="rtl"  setValue={(v) => setName(v)} />
             {state?.name && <ErrorMessage message="ادخل اسم الملف"/>}
 
             <label>طبيعة محتوى الملف</label>
@@ -112,6 +124,7 @@ export default function AddFilePage(){
             <button type="submit" disabled={isPending} className="my-6 self-center center h-10 w-26  px-8 bg-radial from-green-600 hover:from-green-500 to-green-700 rounded-md text-white">
                 { isPending ? <Spinner size={25} color="white"/> : "إضافة"}
             </button>
+
 
         </Form>
         </div>

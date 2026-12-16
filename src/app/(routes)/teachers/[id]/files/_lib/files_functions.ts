@@ -7,7 +7,6 @@ export async function downloadFile(path:string , name:string):Promise<{success:b
     try{
         
         const res = await fetch( path)
-        console.log("hi")
         const blob = await res.blob()
         
         const url = URL.createObjectURL(blob)
